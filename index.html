@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavach: scam risk analysis</title>
+<meta name="claude:search" content="Kavach is a light, minimal scam detection app prototype for digital payments. It scores a payment before the user pays, shows a risk gauge, a breakdown by signal, a call manipulation trend, a payee network, guardian alerts and a bank analytics dashboard with charts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f7f8fb;--p:#fff;--ink:#1f2937;--mu:#6b7280;--ln:#e8ebf2;--ac:#3a6ff7;--acb:#eef3ff;--gr:#2f9e6e;--grb:#eaf6f0;--am:#d9901f;--amb:#fcf3e2;--rd:#e05252;--rdb:#fdecec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,"Noto Sans Devanagari",sans-serif}
+.top{background:var(--p);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+.bar{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}.logo small{font-weight:400;color:var(--mu);font-size:13px;margin-left:4px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--mu);padding:6px 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.seg button.on{background:var(--p);color:var(--ink);box-shadow:0 1px 2px rgba(20,30,60,.1)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:1280px;margin:0 auto;padding:22px 24px 48px}
+.g3{display:grid;grid-template-columns:300px 330px 1fr;gap:20px;align-items:start}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+@media(max-width:1060px){.g3{grid-template-columns:1fr 1fr}.g3>:last-child{grid-column:1/-1}}
+@media(max-width:720px){.g3,.g2,.kp{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}.bar,main{padding-left:16px;padding-right:16px}}
+.c{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:20px}.c:last-child{margin-bottom:0}
+.c h2{margin:0 0 2px;font-size:15px;font-weight:600}.c .s{margin:0 0 12px;color:var(--mu);font-size:13px}
+.b{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--ac);color:#fff}
+.b.o{background:var(--p);color:var(--ink);border:1px solid var(--ln)}.b:disabled{opacity:.45;cursor:not-allowed}.b.w{width:100%;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.in{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--p);color:var(--ink);font:inherit;font-size:14px}
+#tx{background:var(--bg);border-radius:12px;padding:10px 12px;min-height:116px;max-height:150px;overflow:auto;font-size:13.5px;margin:12px 0}#tx p{margin:0 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:4px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--mu);font-size:12.5px;transition:.25s}.chip.on{background:var(--rdb);border-color:#f5c2c2;color:var(--rd)}
+.ck{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:12px 0 0}
+.ph{width:330px;max-width:100%;margin:0 auto;border:1px solid #cfd6e4;border-radius:36px;padding:14px;background:var(--p);box-shadow:0 20px 50px rgba(30,50,100,.1)}
+.pt{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px;font-size:13px;color:var(--mu)}
+.pt b{color:var(--ink);font-weight:600}.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acb);color:var(--ac);font-weight:700;margin-right:8px}
+.sc{padding:6px;min-height:430px}.sc label{display:block;font-size:12.5px;color:var(--mu);margin:14px 0 5px}
+.ban{border-radius:14px;padding:12px 14px;margin-bottom:12px}.ban h3{margin:0;font-size:17px}.ban p{margin:3px 0 0;font-size:13.5px}
+.low{background:var(--grb);color:var(--gr)}.medium{background:var(--amb);color:var(--am)}.high{background:var(--rdb);color:var(--rd)}
+.rs{font-size:13.5px;margin:0 0 7px;display:flex;gap:8px;align-items:flex-start}.rs i{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}.rs b{margin-left:auto;font-weight:600;color:var(--mu)}
+.sk{margin-bottom:10px}.stk{display:flex;height:12px;border-radius:7px;background:var(--bg);overflow:hidden;margin:10px 0}.stk i{display:block;transition:width .5s}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:13px;color:var(--mu)}.lg span{display:flex;align-items:center;gap:6px}.lg i{width:9px;height:9px;border-radius:50%}.lg b{margin-left:auto;color:var(--ink)}
+.gw{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}@media(max-width:560px){.gw{grid-template-columns:1fr}}
+.tier{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:600;font-size:13px}
+.al{background:var(--amb);border:1px solid #f0d9a8;border-radius:12px;padding:12px;font-size:13.5px}
+.kpi{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:16px}.kpi b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}.kpi span{color:var(--mu);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mu);font-weight:500}
+.tg{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.hb{display:grid;grid-template-columns:90px 1fr 36px;gap:10px;align-items:center;font-size:13px;margin:10px 0;color:var(--mu)}.hb div{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}.hb i{display:block;height:100%;border-radius:6px}.hb b{color:var(--ink);text-align:right}
+.pulse{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar">
+ <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3a6ff7" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.500-5.400 7.500-10v-6z"/><path d="m8.500 12 2.500 2.500 4.500-5" stroke-linecap="round"/></svg>Kavach<small>scam risk analysis</small></div>
+ <div class="seg" id="tabs"><button data-t="live" class="on">Live check</button><button data-t="ana">Analytics</button></div>
+ <div class="row"><button class="b o" id="snd" style="padding:7px 12px">🔊 Sound on</button><button class="b" id="stp" hidden style="padding:7px 12px;background:#e05252">⏹ Stop warning sound</button><div class="seg" id="users"></div><div class="seg" id="langs"><button data-l="en" class="on">English</button><button data-l="hi">हिन्दी</button></div></div>
+</div></div>
+<main>
+<div id="live" class="g3">
+ <div>
+  <div class="c"><h2>Call coach</h2><p class="s">Simulated call, analysed on the device.</p><div class="seg" id="cl" style="margin-bottom:12px"><button data-c="en" class="on">English call</button><button data-c="hi">हिन्दी कॉल</button></div>
+   <div class="row"><button class="b" id="play">Play scam call</button><button class="b o" id="mic">🎙 Listen live</button><button class="b o" id="reset">Reset</button></div><p class="s" id="rec" style="margin:10px 0 0;color:var(--ink)"></p><p class="s" style="margin:6px 0 0;font-size:12px">Live listening uses your browser’s speech recognition. In production this runs on the device.</p>
+   <div id="tx" aria-live="polite"></div><div id="rbn"></div><div class="chips" id="meter"></div>
+   <p class="s" style="margin:14px 0 4px">Manipulation level <b id="mlv" style="color:var(--ink)">0%</b></p><svg id="spark" viewBox="0 0 240 52" width="100%" height="52"></svg>
+   <label class="ck"><input type="checkbox" id="share"> Screen-sharing app is open</label>
+   <input class="in" id="own" placeholder="Type a call line, press Enter" style="margin-top:12px" aria-label="Test your own call line">
+  </div>
+ </div>
+ <div>
+  <div class="row" id="scen" style="margin-bottom:14px"></div>
+  <div class="ph"><div class="pt"><span><span class="av" id="av"></span><b id="who"></b></span><span>Protected</span></div><div class="sc" id="scr"></div></div>
+ </div>
+ <div>
+  <div class="c"><h2>Risk analysis</h2><p class="s" id="rsub">Updates live as the call and payment details change.</p>
+   <div class="gw"><div><svg viewBox="0 0 200 118" width="100%"><path id="gt" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#eef1f6" stroke-width="14" stroke-linecap="round"/><path id="ga" d="M20 100A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="#2f9e6e" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 100" style="transition:stroke-dasharray .6s,stroke .4s"/><text id="gn" x="100" y="90" text-anchor="middle" font-size="36" font-weight="700" fill="#1f2937">0</text><text x="100" y="111" text-anchor="middle" font-size="11" fill="#6b7280">risk score out of 100</text></svg><div style="text-align:center"><span class="tier low" id="tr">Low risk</span></div></div>
+   <div><div class="s" style="margin:0 0 2px">Where the risk comes from</div><div class="stk" id="stk"></div><div class="lg" id="lg"></div></div></div>
+   <div id="rl" style="margin-top:16px"></div>
+  </div>
+  <div class="g2" style="gap:20px">
+   <div class="c" style="margin:0"><h2>Payee network</h2><p class="s" id="nsub"></p><svg id="net" viewBox="0 0 220 130" width="100%"></svg></div>
+   <div class="c" style="margin:0"><h2>Guardian</h2><p class="s" id="gsub"></p><div id="guard"></div></div>
+  </div>
+ </div>
+</div>
+<div id="ana" hidden>
+ <div class="kp" id="kpi"></div>
+ <div class="g2"><div class="c"><h2>Risk mix</h2><p class="s">Share of checked payments by risk level.</p><div id="don" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"></div></div>
+  <div class="c"><h2>Average risk by signal</h2><p class="s">Which signals drive the score most.</p><div id="cb"></div></div></div>
+ <div class="g2"><div class="c"><h2>Risk score over time</h2><p class="s">Latest 12 checks. Dashed lines mark the medium and high thresholds.</p><svg id="trend" viewBox="0 0 340 140" width="100%"></svg></div>
+  <div class="c"><h2>Shared scam-payee list</h2><p class="s">Reported once, blocked for every user.</p><div class="chips" id="threat" style="margin-bottom:14px"></div><div id="log"></div></div></div>
+ <p class="s" style="color:var(--mu);font-size:13px">The first eight rows are sample history so the charts are not empty. Live checks are added to them.</p>
+ <button class="b o" id="wipe">Reset demo</button>
+</div>
+</main><div id="toast" role="status"></div>
+<script>
+const PAY=[{id:"sharma",n:"Sharma Stores",v:"sharma.stores@upi"},{id:"priya",n:"Priya K",v:"priya.k@upi"},{id:"kyc",n:"SBI KYC Update",v:"sbi.kyc.update@upi"},{id:"refund",n:"Refund Helpdesk",v:"refund.helpdesk@upi"}];
+const CATS=[["payee","Payee","#4f7cff"],["amount","Amount","#9b7bf0"],["call","Call context","#f0a53a"],["device","Device","#29b6a3"]];
+const ST={authority:/bank|police|officer|cbi|customs|security team|rbi|sarkari|बैंक|पुलिस|अधिकारी|सीबीआई|सिक्योरिटी|सिक्यूरिटी|आरबीआई|कस्टम/i,urgency:/blocked|minutes|immediately|urgent|right now|last chance|today|turant|abhi|jaldi|ब्लॉक|ब्लाक|मिनट|तुरंत|अभी|जल्दी|आखिरी/i,secrecy:/do not tell|don.t tell|confidential|nobody|no one|secret|mat batana|kisi ko mat|gopniya|गोपनीय|किसी को मत|मत बताइ|मत बताओ|सीक्रेट/i,ask:/send|transfer|pay|approve|share your (otp|pin)|bhejo|bhej do|भेज|ट्रांसफर|पेमेंट|ओटीपी|पिन/i};
+const SN={authority:"Authority",urgency:"Urgency",secrecy:"Secrecy",ask:"Payment ask"};
+const LINES=["Hello, I am calling from the bank’s security team.","Your account will be blocked in ten minutes.","Do not tell anyone, this is confidential.","Send ₹45,000 now to this safe account to protect your money."];
+const LINES_HI=["नमस्ते, मैं बैंक की सिक्योरिटी टीम से बोल रहा हूँ।","आपका खाता दस मिनट में ब्लॉक हो जाएगा।","यह गोपनीय है, किसी को मत बताइए।","अपने पैसे बचाने के लिए अभी ₹45,000 इस सुरक्षित खाते में भेजिए।"];const CL=()=>S.cl==="hi"?LINES_HI:LINES;
+const mk=(n,g)=>({n,g,known:["sharma","priya"],lines:[],share:false});
+const seed=()=>[["Asha","Sharma Stores",450,0,"low","Allowed",{}],["Ravi","Priya K",1200,0,"low","Allowed",{}],["Asha","Electricity Board",3200,20,"low","Allowed",{payee:20}],["Ravi","Refund Helpdesk",900,65,"high","Cancelled",{payee:65}],["Asha","SBI KYC Update",52000,100,"high","Cancelled",{payee:20,amount:25,call:55}],["Ravi","Courier Fee Desk",12500,35,"medium","Cancelled",{payee:20,amount:15}],["Asha","Kirana Mart",800,0,"low","Allowed",{}],["Ravi","KYC Verify Desk",30000,80,"high","Cancelled",{payee:20,amount:15,call:45}]].map(x=>({user:x[0],p:x[1],a:x[2],score:x[3],tier:x[4],out:x[5],cats:Object.assign({payee:0,amount:0,call:0,device:0},x[6])}));
+const S={user:"A",lang:"en",U:{A:mk("Asha","Mom"),B:mk("Ravi","Dad")},threat:new Set(["refund"]),log:seed(),screen:"form",res:null,payee:"sharma",amt:450,gmsg:null,cd:0,timer:null,call:null,done:null};
+const $=i=>document.getElementById(i),u=()=>S.U[S.user],P=i=>PAY.find(p=>p.id===i),L=(e,h)=>S.lang==="hi"?h:e;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN"),col=t=>t==="low"?"#2f9e6e":t==="medium"?"#d9901f":"#e05252";
+const stg=ls=>Object.keys(ST).filter(k=>ls.some(l=>ST[k].test(l)));
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3200)}
+
+function assess(){const x=u(),p=P(S.payee),a=+S.amt||0,r=[],add=(pts,cat,en,hi)=>r.push({pts,cat,en,hi});
+ if(!x.known.includes(p.id))add(20,"payee","New payee you have not paid before","नया प्राप्तकर्ता, जिसे आपने पहले भुगतान नहीं किया");
+ if(S.threat.has(p.id))add(45,"payee","Other users reported this payee as a scam","अन्य उपयोगकर्ताओं ने इस प्राप्तकर्ता को स्कैम बताया है");
+ if(a>10000)add(15,"amount","Large amount, above ₹10,000","बड़ी रकम, ₹10,000 से अधिक");
+ if(a>40000)add(10,"amount","Much higher than usual payments","सामान्य भुगतान से कहीं अधिक");
+ const n=stg(x.lines).length;if(n)add(n*10,"call",`Call matches ${n} of 4 scam stages`,`कॉल स्कैम के 4 में से ${n} चरणों से मेल खाती है`);
+ if(x.lines.length)add(15,"call","You are on a call while paying","आप भुगतान करते समय कॉल पर हैं");
+ if(x.share)add(20,"device","A screen-sharing app is open","स्क्रीन-शेयरिंग ऐप खुला है");
+ r.sort((a,b)=>b.pts-a.pts);const cats={payee:0,amount:0,call:0,device:0};r.forEach(i=>cats[i.cat]+=i.pts);
+ const score=Math.min(100,r.reduce((s,i)=>s+i.pts,0));return{score,tier:score<35?"low":score<65?"medium":"high",r,cats,p,a,u:x}}
+const T={low:["Looks safe","सुरक्षित लगता है","No warning signs found.","कोई चेतावनी संकेत नहीं मिला।","Low risk"],medium:["Check before you pay","भुगतान से पहले जांचें","A few signs need your attention.","कुछ संकेतों पर ध्यान देना ज़रूरी है।","Medium risk"],high:["Stop. This looks like a scam","रुकिए। यह स्कैम लगता है","Banks and officials never ask you to move money to keep it safe.","बैंक और अधिकारी कभी पैसे ‘सुरक्षित’ खाते में भेजने को नहीं कहते।","High risk"]};
+
+function rCall(){const x=u();$("tx").innerHTML=x.lines.length?x.lines.map(l=>`<p>“${esc(l)}”</p>`).join(""):'<p style="color:var(--mu)">No call yet. Press “Play scam call”.</p>';$("tx").scrollTop=1e4;
+ const on=stg(x.lines);$("meter").innerHTML=Object.keys(ST).map(k=>`<span class="chip ${on.includes(k)?"on":""}">${SN[k]}</span>`).join("");$("share").checked=x.share;$("rbn").innerHTML=x.flag?'<div class="ban high" style="margin:0 0 12px"><h3>Scam risk detected</h3><p>Kavach sounded an alert on this call.</p></div>':"";
+ const v=[0,...x.lines.map((_,i)=>stg(x.lines.slice(0,i+1)).length*25)],lv=v[v.length-1];$("mlv").textContent=lv+"%";
+ const pts=v.map((y,i)=>`${8+i*(224/Math.max(v.length-1,4))},${44-y*.38}`);
+ $("spark").innerHTML=`<line x1="8" y1="44" x2="232" y2="44" stroke="#e8ebf2"/><polyline fill="none" stroke="#e0a030" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.join(" ")}"/>`+pts.map(p=>`<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="3.5" fill="#fff" stroke="#e0a030" stroke-width="2"/>`).join("")}
+
+function rRisk(){const R=S.screen==="form"?assess():S.res,t=T[R.tier];$("ga").style.strokeDasharray=`${R.score} 100`;$("ga").style.stroke=col(R.tier);$("gn").textContent=R.score;
+ const tr=$("tr");tr.className="tier "+R.tier;tr.textContent=t[4];$("rsub").textContent=S.screen==="form"?"Live preview. Updates as the call and payment details change.":`Decision for ${inr(R.a)} to ${R.p.n}.`;
+ $("stk").innerHTML=CATS.map(c=>`<i style="width:${R.cats[c[0]]}%;background:${c[2]}"></i>`).join("");
+ $("lg").innerHTML=CATS.map(c=>`<span><i style="background:${c[2]}"></i>${c[1]}<b>${R.cats[c[0]]}</b></span>`).join("");
+ $("rl").innerHTML=R.r.length?R.r.map(i=>`<p class="rs"><i style="background:${CATS.find(c=>c[0]===i.cat)[2]}"></i>${L(i.en,i.hi)}<b>+${i.pts}</b></p>`).join(""):'<p class="s" style="margin:0">No risk signals yet. This payee and amount look normal.</p>';
+ const th=S.threat.has(R.p.id),nw=!R.u.known.includes(R.p.id),ex=[[170,30],[190,62],[172,98]],pc=th?"#e05252":nw?"#d9901f":"#2f9e6e";
+ $("nsub").textContent=th?"Linked to flagged accounts (illustrative).":nw?"New payee with no payment history.":"Known payee in your history.";
+ $("net").innerHTML=`<line x1="30" y1="65" x2="110" y2="65" stroke="#cfd6e4" stroke-width="2"/>`+(th?ex.map(e=>`<line x1="110" y1="65" x2="${e[0]}" y2="${e[1]}" stroke="#f1b4b4" stroke-width="2"/><circle cx="${e[0]}" cy="${e[1]}" r="9" fill="#fdecec" stroke="#e05252" stroke-width="2"/>`).join(""):"")+`<circle cx="30" cy="65" r="14" fill="#eef3ff" stroke="#3a6ff7" stroke-width="2"/><text x="30" y="69" text-anchor="middle" font-size="10" fill="#3a6ff7" font-weight="600">You</text><circle cx="110" cy="65" r="18" fill="#fff" stroke="${pc}" stroke-width="3"/><text x="110" y="95" text-anchor="middle" font-size="10" fill="#6b7280">${esc(R.p.n)}</text>`}
+
+function rPhone(){const x=u();$("who").textContent=x.n;$("av").textContent=x.n[0];let h="";
+ if(S.screen==="form"){h=`<label for="pp">Pay to</label><select class="in" id="pp">${PAY.map(p=>`<option value="${p.id}" ${p.id===S.payee?"selected":""}>${p.n}</option>`).join("")}</select><label for="pa">Amount (₹)</label><input class="in" id="pa" type="number" min="1" value="${S.amt}">
+ <p style="font-size:13px;color:var(--mu);margin:14px 0 0">${x.lines.length?"You are on a call. Kavach is watching for scam patterns.":"Not on a call."}</p><button class="b w" id="go" style="margin-top:28px">Check and pay</button>`}
+ else if(S.screen==="result"){const R=S.res,t=T[R.tier];
+  h=`<div class="ban ${R.tier}"><h3>${L(t[0],t[1])}</h3><p>${L(t[2],t[3])}</p></div><p style="font-size:13px;color:var(--mu);margin:0 0 8px">Paying ${inr(R.a)} to ${R.p.n}</p>
+  ${R.r.slice(0,3).map(i=>`<p class="rs"><i style="background:${CATS.find(c=>c[0]===i.cat)[2]}"></i>${L(i.en,i.hi)}</p>`).join("")}
+  <button class="b o w" id="say">🔊 ${L("Speak this warning","चेतावनी सुनें")}</button>
+  ${R.tier==="high"?`<button class="b w" id="no">${L("Cancel payment","भुगतान रद्द करें")}</button><button class="b o w" id="rep">${L("Report this payee","इस प्राप्तकर्ता की रिपोर्ट करें")}</button><button class="b o w" id="yes" ${S.cd>0?"disabled":""}>${S.cd>0?L(`Wait ${S.cd}s (demo of a 1-hour pause)`,`${S.cd} सेकंड रुकें (1 घंटे के विराम का डेमो)`):L("Pay anyway","फिर भी भुगतान करें")}</button>`:`<button class="b w" id="yes">${R.tier==="low"?"Send payment":L("Pay anyway","फिर भी भुगतान करें")}</button>${R.tier==="medium"?`<button class="b o w" id="no">${L("Cancel payment","भुगतान रद्द करें")}</button>`:""}`}`}
+ else h=`<div class="ban ${S.done[0]}"><h3>${S.done[1]}</h3><p>${S.done[2]}</p></div><button class="b w" id="again">New payment</button>`;
+ $("scr").innerHTML=h;const B=(i,f)=>{const e=$(i);if(e)e.onclick=f};
+ if($("pp")){$("pp").onchange=e=>{S.payee=e.target.value;rRisk()};$("pa").oninput=e=>{S.amt=e.target.value;rRisk()}}
+ B("go",check);B("again",()=>{S.screen="form";rAll()});B("say",speak);B("yes",()=>decide(S.res.tier==="low"?"Allowed":"Paid anyway"));B("no",()=>decide("Cancelled"));B("rep",report)}
+
+function rSide(){const x=u();$("gsub").textContent=`${x.g} protects ${x.n}.`;
+ $("guard").innerHTML=S.gmsg&&S.gmsg.u===S.user?`<div class="al"><b>Alert for ${x.g}</b><br>${esc(S.gmsg.t)}<div class="row" style="margin-top:10px"><button class="b" onclick="toast('Calling ${x.n}…')">Call now</button><button class="b o" onclick="toast('Pause request sent to ${x.n}')">Ask to pause</button></div></div>`:'<p class="s" style="margin:0">No alerts. A high-risk payment will notify the guardian here.</p>'}
+
+function rAna(){const lg=S.log,n=lg.length||1,cnt=t=>lg.filter(i=>i.tier===t).length,val=lg.filter(i=>i.tier==="high"&&i.out==="Cancelled").reduce((s,i)=>s+i.a,0);
+ $("kpi").innerHTML=[["Payments checked",lg.length],["Warned",lg.filter(i=>i.tier!=="low").length],["Scams stopped",lg.filter(i=>i.tier==="high"&&i.out==="Cancelled").length],["Value protected",inr(val)]].map(k=>`<div class="kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+ let off=0;const seg=["low","medium","high"].map(t=>{const p=cnt(t)/n*100,s=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${col(t)}" stroke-width="5" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${-off}" transform="rotate(-90 21 21)"/>`;off+=p;return s}).join("");
+ $("don").innerHTML=`<svg viewBox="0 0 42 42" width="150" height="150"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#eef1f6" stroke-width="5"/>${seg}<text x="21" y="22.5" text-anchor="middle" font-size="7" font-weight="700" fill="#1f2937">${lg.length}</text><text x="21" y="28" text-anchor="middle" font-size="3.2" fill="#6b7280">checks</text></svg><div class="lg" style="grid-template-columns:1fr;min-width:150px">${["low","medium","high"].map(t=>`<span><i style="background:${col(t)}"></i>${T[t][4]}<b>${cnt(t)}</b></span>`).join("")}</div>`;
+ const av=CATS.map(c=>[c,Math.round(lg.reduce((s,i)=>s+i.cats[c[0]],0)/n)]),mx=Math.max(1,...av.map(a=>a[1]));
+ $("cb").innerHTML=av.map(a=>`<div class="hb"><span>${a[0][1]}</span><div><i style="width:${a[1]/mx*100}%;background:${a[0][2]}"></i></div><b>${a[1]}</b></div>`).join("");
+ const d=lg.slice(-12),X=i=>20+i*(300/Math.max(d.length-1,1)),Y=s=>120-s*1;
+ $("trend").innerHTML=[35,65].map(v=>`<line x1="20" x2="320" y1="${Y(v)}" y2="${Y(v)}" stroke="${v<50?"#e5c98f":"#f1b4b4"}" stroke-dasharray="4 4"/><text x="322" y="${Y(v)+3}" font-size="9" fill="#6b7280">${v}</text>`).join("")+`<polyline fill="none" stroke="#3a6ff7" stroke-width="2.5" stroke-linejoin="round" points="${d.map((e,i)=>X(i)+","+Y(e.score)).join(" ")}"/>`+d.map((e,i)=>`<circle cx="${X(i)}" cy="${Y(e.score)}" r="4.5" fill="#fff" stroke="${col(e.tier)}" stroke-width="2.5"/>`).join("");
+ $("threat").innerHTML=[...S.threat].map(id=>`<span class="chip on">${P(id).v}</span>`).join("");
+ $("log").innerHTML=`<table><tr><th>User</th><th>Payee</th><th>Risk</th><th>Outcome</th></tr>${lg.slice(-5).reverse().map(i=>`<tr><td>${i.user}</td><td>${i.p}<br><span style="color:var(--mu)">${inr(i.a)}</span></td><td><span class="tg ${i.tier}">${i.score}</span></td><td>${i.out}</td></tr>`).join("")}</table>`}
+function rAll(){rCall();rPhone();rRisk();rSide();rAna();$("scen").innerHTML=[["safe","Safe payment"],["scam","Scam call"],["rep","Reported"]].map(s=>`<button class="b o" style="padding:7px 10px;font-size:12.5px" data-s="${s[0]}">${s[1]}</button>`).join("");$("scen").querySelectorAll("button").forEach(b=>b.onclick=()=>scen(b.dataset.s))}
+
+function check(){clearInterval(S.timer);const R=assess();S.res=R;S.screen="result";S.log.push({user:R.u.n,p:R.p.n,a:R.a,score:R.score,tier:R.tier,out:"Pending",cats:R.cats});
+ if(R.tier==="high"){S.gmsg={u:S.user,t:`${R.u.n} is about to send ${inr(R.a)} to ${R.p.n}${R.u.lines.length?" while on a call":""}. Please call them before they pay.`};S.cd=10;S.timer=setInterval(()=>{S.cd--;if(S.cd<=0)clearInterval(S.timer);if(S.screen==="result")rPhone()},1000);riskAlert(R)}else if(R.tier==="medium")riskAlert(R);else tones([[784,.12],[1047,.2]]);rAll()}
+function decide(o){clearInterval(S.timer);stopAlarm();S.log[S.log.length-1].out=o;const R=S.res;S.done=o==="Cancelled"?["low","Payment cancelled","You were protected. Nothing was sent."]:[R.tier==="low"?"low":"medium","Payment sent",`${inr(R.a)} sent to ${R.p.n}.`];S.screen="done";rAll()}
+function report(){S.threat.add(S.payee);rRisk();rAna();toast(`Added to the shared list. Switch to ${S.user==="A"?"Ravi":"Asha"}’s phone to see the block.`)}
+function speak(){try{const R=S.res,t=T[R.tier],i=S.lang==="hi"?1:0,m=new SpeechSynthesisUtterance([t[i],t[i+2],...R.r.map(x=>S.lang==="hi"?x.hi:x.en)].join(". "));m.lang=S.lang==="hi"?"hi-IN":"en-IN";speechSynthesis.cancel();speechSynthesis.speak(m)}catch(e){toast("Speech is not available in this browser.")}}
+function scen(k){stopAlarm();stopMic();clearInterval(S.timer);stopCall();const x=u();S.screen="form";x.share=false;x.lines=[];x.flag=false;
+ if(k==="safe"){S.payee="sharma";S.amt=450}if(k==="scam"){S.payee="kyc";S.amt=45000;x.lines=[...CL()];x.flag=true}if(k==="rep"){S.payee="refund";S.amt=500}rAll();check()}
+function addLine(t,q){const x=u();x.lines.push(t);if(!x.flag&&stg(x.lines).length>=3){x.flag=true;if(!q)detect()}rCall();rRisk();if(S.screen==="form")rPhone()}
+$("play").onclick=async()=>{stopCall();stopMic();const id=S.run;ctx();const x=u();x.lines=[];x.flag=false;S.screen="form";rAll();setRec(true,"Playing recorded call…");for(const l of CL()){if(id!==S.run)return;addLine(l,1);await say(l,.7,S.cl==="hi"?"hi-IN":"en-IN");if(id!==S.run)return;if(x.flag){S.run++;detect();return}await sleep(500)}if(id===S.run)setRec(false)};
+$("reset").onclick=()=>{stopCall();stopMic();stopAlarm();u().lines=[];u().flag=false;rAll()};$("share").onchange=e=>{u().share=e.target.checked;rRisk()};
+$("own").onkeydown=e=>{if(e.key==="Enter"&&e.target.value.trim()){addLine(e.target.value.trim());e.target.value=""}};
+$("wipe").onclick=()=>{clearInterval(S.timer);stopCall();stopMic();stopAlarm();S.U.A=mk("Asha","Mom");S.U.B=mk("Ravi","Dad");S.threat=new Set(["refund"]);S.log=seed();S.gmsg=null;S.screen="form";rAll()};
+function users(){$("users").innerHTML=["A","B"].map(k=>`<button data-u="${k}" class="${S.user===k?"on":""}">${S.U[k].n}’s phone</button>`).join("");$("users").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.user=b.dataset.u;S.screen="form";clearInterval(S.timer);stopAlarm();stopCall();stopMic();users();rAll()})}
+$("langs").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;$("langs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));rPhone()});
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("live").hidden=b.dataset.t!=="live";$("ana").hidden=b.dataset.t!=="ana"});
+S.run=0;S.snd=true;let AC=null,alm=null,rec=null;
+function ctx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function tone(f,d,at=0,type="sine",g=.18){if(!S.snd)return;const c=ctx();if(!c)return;const o=c.createOscillator(),v=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.setValueAtTime(g,t+d-.04);v.gain.linearRampToValueAtTime(0,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.02)}
+function tones(a){let t=0;a.forEach(x=>{tone(x[0],x[1],t);t+=x[1]+.08})}
+function alarm(){stopAlarm();if(!S.snd)return;let n=0;const go=()=>{tone(n%2?660:960,.34,0,"square",.12);n++;if(n>=34)stopAlarm()};go();alm=setInterval(go,360);$("stp").hidden=false}
+function stopAlarm(){clearInterval(alm);alm=null;S.wv++;try{speechSynthesis.cancel()}catch(e){}$("stp").hidden=true}
+function setRec(on,m){$("rec").innerHTML=on?`<span class="pulse" style="color:#e05252">●</span> ${m}`:""}
+function stopCall(){S.run++;try{speechSynthesis.cancel()}catch(e){}setRec(false)}
+function say(t,p,lg){return new Promise(r=>{if(!S.snd||!window.speechSynthesis){setTimeout(r,1300);return}let d=0;const f=()=>{if(!d){d=1;r()}};try{const m=new SpeechSynthesisUtterance(t);m.lang=lg||"en-IN";m.pitch=p;m.rate=.95;m.onend=f;m.onerror=f;setTimeout(f,7000);speechSynthesis.speak(m)}catch(e){setTimeout(r,1300)}})}
+function stopMic(){const r=rec;rec=null;try{r&&r.stop()}catch(e){}$("mic").textContent="🎙 Listen live";if(r)setRec(false)}
+$("mic").onclick=()=>{if(rec){stopMic();return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Live listening is not supported in this browser. Try Chrome.");return}
+ ctx();stopCall();const r=new SR();r.continuous=true;r.interimResults=false;r.lang=S.cl==="hi"?"hi-IN":"en-IN";
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){addLine(e.results[i][0].transcript.trim());if(u().flag)stopMic()}};
+ r.onerror=e=>{toast(e.error==="not-allowed"||e.error==="service-not-allowed"?"Microphone is blocked here. Allow it, or open this page in its own tab.":"Listening stopped: "+e.error);stopMic()};
+ r.onend=()=>{if(rec===r)stopMic()};
+ try{u().lines=[];u().flag=false;S.screen="form";rAll();rec=r;r.start();$("mic").textContent="⏹ Stop listening";setRec(true,"Listening to your microphone…")}catch(e){rec=null;toast("Could not start the microphone.")}};
+S.cl="en";S.wv=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function alertBeeps(n){for(let i=0;i<n;i++)tone(880,.16,i*.26,"square",.14)}
+async function detect(){const hi=S.cl==="hi",id=++S.wv;setRec(false);toast("Scam risk detected on the call");if(!S.snd)return;alertBeeps(3);await sleep(1000);if(id!==S.wv)return;$("stp").hidden=false;await say(hi?"चेतावनी। यह कॉल स्कैम जैसी है। पैसे न भेजें और अपना ओटीपी साझा न करें।":"Warning. This call matches a scam. Do not send money or share your OTP.",1,hi?"hi-IN":"en-IN");if(id===S.wv)$("stp").hidden=true}
+async function riskAlert(R){stopAlarm();if(!S.snd)return;const hi=S.lang==="hi",t=T[R.tier],id=++S.wv;$("stp").hidden=false;alertBeeps(R.tier==="high"?3:2);await sleep(R.tier==="high"?1000:750);if(id!==S.wv)return;await say([t[hi?1:0],t[hi?3:2],...R.r.slice(0,2).map(x=>hi?x.hi:x.en)].map(s=>s.replace(/[.।]+$/,"")).join(". "),1,hi?"hi-IN":"en-IN");if(id!==S.wv)return;if(R.tier==="high"){let n=0;alm=setInterval(()=>{tone(740,.3,0,"square",.1);if(++n>=8)stopAlarm()},3000)}else $("stp").hidden=true}
+$("cl").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.cl=b.dataset.c;$("cl").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));stopCall();stopMic();stopAlarm();u().lines=[];u().flag=false;S.screen="form";rAll();$("langs").querySelector('[data-l="'+S.cl+'"]').click()});
+$("stp").onclick=stopAlarm;
+$("snd").onclick=()=>{S.snd=!S.snd;$("snd").textContent=S.snd?"🔊 Sound on":"🔇 Sound off";if(!S.snd){stopAlarm();try{speechSynthesis.cancel()}catch(e){}}else ctx()};
+users();rAll();
+</script>
+</body></html>
